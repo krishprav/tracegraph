@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tracegraph"
+version = "0.1.0"
+description = "Hybrid RAG, MCP tool security, stateful graph agent runtime, and LLMOps evaluation engine."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
+    "uvicorn>=0.32.0",
+]
+
+[project.optional-dependencies]
+postgres = [
+    "psycopg[binary]>=3.2.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+tracegraph-api = "tracegraph.api:main"
+tracegraph-mcp-stdio = "tracegraph.mcp.stdio:main"
+tracegraph-eval = "tracegraph.eval.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tracegraph"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
