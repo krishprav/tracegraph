@@ -2,6 +2,7 @@
 
 from tracegraph.mcp.security import (
     ApprovalTokenStore,
+    InjectionRule,
     PolicyViolationError,
     PromptInjectionScanner,
     ScanResult,
@@ -14,6 +15,7 @@ from tracegraph.mcp.stdio import serve_stdio
 
 __all__ = [
     "ApprovalTokenStore",
+    "InjectionRule",
     "MCPServer",
     "PolicyViolationError",
     "PromptInjectionScanner",
